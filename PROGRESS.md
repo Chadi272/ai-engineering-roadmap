@@ -12,7 +12,7 @@ Standards: original wording; learning folder first, then the user's web links, t
 
 ## Order of work
 1. Foundation: DONE (53 lessons + 4 boss levels written, untested)
-2. Machine learning: sklearn topic DONE (6); next: regression-classification (7), trees-forests (6), model-evaluation (7), feature-engineering (6), negative-sampling (6), then bosses fraud-pipeline, tune-forest (builders) and never-flags-fraud (case). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
+2. Machine learning: sklearn topic DONE (6); regression-classification DONE (7); next: trees-forests (6), model-evaluation (7), feature-engineering (6), negative-sampling (6), then bosses fraud-pipeline, tune-forest (builders) and never-flags-fraud (case). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
 3. Deep learning (27 + 4)
 4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
 5. AI agents and MCP (33 + 4)
