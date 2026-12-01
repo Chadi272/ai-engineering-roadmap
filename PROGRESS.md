@@ -11,7 +11,7 @@ How to resume after a usage limit: say "continue". Then:
 Standards: original wording; learning folder first, then the user's web links, then official docs; every wrong option explained; add `verify` entries for anything provable by running Python, SQL (SQLite) or Git (`GITPY` helper). Python available for verifying: stdlib, pydantic, fastapi, pytest, requests. No numpy, pandas, sklearn or torch (use a scratchpad venv at the end if needed, never the user's Python).
 
 ## Order of work
-1. Foundation: apis (6), testing (6), then boss levels: builders `scale-chat-app`, `design-orders-db`; cases `slow-query`, `vanished-commit`
+1. Foundation: testing (6), then boss levels: builders `scale-chat-app`, `design-orders-db`; cases `slow-query`, `vanished-commit`
 2. Machine learning (38 lessons + 4 bosses; `leakage-churn` case exists)
 3. Deep learning (27 + 4)
 4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
@@ -20,5 +20,5 @@ Standards: original wording; learning folder first, then the user's web links, t
 7. Final: `npm run check-content` (fix every error), `npm run build`, browser test pass on phone and laptop size, then report to the user.
 
 ## Done so far
-- Foundation: python (7), dsa (7), system-architecture (7), git (7), sql (6), stats-la (7, DONE)
+- Foundation: python (7), dsa (7), system-architecture (7), git (7), sql (6), stats-la (7), apis (6)
 - Sample items from earlier: chunk-overlap, policy-chatbot, leakage-churn
