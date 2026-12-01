@@ -34,5 +34,5 @@ Standards: original wording; learning folder first, then the user's web links, t
 
 ## LATEST CHECKPOINT
 - DONE: Foundation, Machine learning, Deep learning (all lessons + bosses). GenAI: llm-fundamentals (8), prompt-engineering (10), embeddings-vectordb (7), rag-architecture first 3 (rag-simple, rag-chunking, rag-retrieval-rerank).
-- rag-architecture DONE (all 9). NEXT (in order): fine-tuning (7: ft-*), rag-eval (7: reval-* except chunk-overlap), GenAI bosses (builder adapt-model; cases invented-policy, missed-answer); then Agents/MCP (33 lessons + 4 bosses); then Cloud (47 lessons + 4 bosses).
+- rag-architecture DONE (9). fine-tuning DONE (7 ft-*). NEXT (in order): rag-eval (7: reval-* except chunk-overlap), GenAI bosses (builder adapt-model; cases invented-policy, missed-answer); then Agents/MCP (33 lessons + 4 bosses); then Cloud (47 lessons + 4 bosses).
 - Testing still deferred until all content exists (user instruction). Known fix needed in final pass: re-verify all py:true numbers (one earlier arithmetic slip was caught).
