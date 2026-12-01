@@ -11,7 +11,7 @@ How to resume after a usage limit: say "continue". Then:
 Standards: original wording; learning folder first, then the user's web links, then official docs; every wrong option explained; add `verify` entries for anything provable by running Python, SQL (SQLite) or Git (`GITPY` helper). Python available for verifying: stdlib, pydantic, fastapi, pytest, requests. No numpy, pandas, sklearn or torch (use a scratchpad venv at the end if needed, never the user's Python).
 
 ## Order of work
-1. Foundation: boss levels: builders `scale-chat-app`, `design-orders-db`; cases `slow-query`, `vanished-commit`
+1. Foundation: DONE (53 lessons + 4 boss levels written, untested)
 2. Machine learning (38 lessons + 4 bosses; `leakage-churn` case exists)
 3. Deep learning (27 + 4)
 4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
@@ -21,4 +21,10 @@ Standards: original wording; learning folder first, then the user's web links, t
 
 ## Done so far
 - Foundation: python (7), dsa (7), system-architecture (7), git (7), sql (6), stats-la (7), apis (6), testing (6)
+- Foundation boss levels: scale-chat-app, design-orders-db (builders), slow-query, vanished-commit (cases)
 - Sample items from earlier: chunk-overlap, policy-chatbot, leakage-churn
+
+## Notes for the final test pass
+- ML/DL lessons use numpy/sklearn/torch in `verify` entries. At the end create a venv in the scratchpad, pip install numpy scikit-learn (and torch/tensorflow only if needed), and run `VERIFY_PYTHON=<venv python> npm run check-content` (the checker uses env var VERIFY_PYTHON, default `python`). Never install into the user's own Python.
+- Builders: the checker brute-forces all setups and flags too-easy (>25% pass) or too-hard (<0.2%).
+- FastAPI/pytest verify entries need `httpx` for TestClient only if used; most API lessons do not run FastAPI.

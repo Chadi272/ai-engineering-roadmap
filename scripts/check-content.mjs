@@ -118,7 +118,7 @@ function checkExercise(where, ex, verifyJobs) {
 /* ---------- verification by running code ---------- */
 function runVerify(job) {
   if (job.py) {
-    const r = spawnSync('python', ['-I', '-c', job.py], { encoding: 'utf8', timeout: 20000 })
+    const r = spawnSync(process.env.VERIFY_PYTHON || 'python', ['-I', '-c', job.py], { encoding: 'utf8', timeout: 20000 })
     if (r.status !== 0) return err(job.where, `verify python failed: ${(r.stderr || '').trim().split('\n').pop()}`)
     const actual = r.stdout.replace(/\r\n/g, '\n').trim()
     if (actual !== String(job.expect).trim()) err(job.where, `verify mismatch.\n  expected: ${String(job.expect).trim()}\n  actual:   ${actual}`)
@@ -131,7 +131,7 @@ con.executescript(${JSON.stringify(job.sql.setup || '')})
 rows = con.execute(${JSON.stringify(job.sql.query)}).fetchall()
 print(json.dumps([list(r) for r in rows]))
 `
-    const r = spawnSync('python', ['-I', '-c', py], { encoding: 'utf8', timeout: 20000 })
+    const r = spawnSync(process.env.VERIFY_PYTHON || 'python', ['-I', '-c', py], { encoding: 'utf8', timeout: 20000 })
     if (r.status !== 0) return err(job.where, `verify sql failed: ${(r.stderr || '').trim().split('\n').pop()}`)
     let actual
     try { actual = JSON.stringify(JSON.parse(r.stdout)) } catch { actual = r.stdout.trim() }
