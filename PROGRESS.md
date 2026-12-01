@@ -1,0 +1,24 @@
+# Writing progress (read this first when resuming)
+
+Decision (user, 2026-12-01): write ALL content first, **no testing between batches**. Run `npm run check-content`, `npm run build` and browser tests only once all content is written. Save constantly: files are written to disk immediately; this file and local git commits are the checkpoints.
+
+How to resume after a usage limit: say "continue". Then:
+1. Read this file and `COURSE-OUTLINE.md` (run `npm run outline` to refresh the [x] marks).
+2. Read `CONTENT-GUIDE.md`, and one finished lesson such as `src/content/lessons/py-async.js` as the template.
+3. Write the next unwritten lesson in the order below. Use `src/content/kit.js` helpers.
+4. After each small batch: update the "Done so far" list below and `git add -A && git commit` in this folder.
+
+Standards: original wording; learning folder first, then the user's web links, then official docs; every wrong option explained; add `verify` entries for anything provable by running Python, SQL (SQLite) or Git (`GITPY` helper). Python available for verifying: stdlib, pydantic, fastapi, pytest, requests. No numpy, pandas, sklearn or torch (use a scratchpad venv at the end if needed, never the user's Python).
+
+## Order of work
+1. Foundation: apis (6), testing (6), then boss levels: builders `scale-chat-app`, `design-orders-db`; cases `slow-query`, `vanished-commit`
+2. Machine learning (38 lessons + 4 bosses; `leakage-churn` case exists)
+3. Deep learning (27 + 4)
+4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
+5. AI agents and MCP (33 + 4)
+6. Cloud and enterprise (47 + 4)
+7. Final: `npm run check-content` (fix every error), `npm run build`, browser test pass on phone and laptop size, then report to the user.
+
+## Done so far
+- Foundation: python (7), dsa (7), system-architecture (7), git (7), sql (6), stats-la (7, DONE)
+- Sample items from earlier: chunk-overlap, policy-chatbot, leakage-churn

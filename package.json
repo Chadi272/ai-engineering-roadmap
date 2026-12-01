@@ -1,0 +1,24 @@
+{
+  "name": "ai-engineering-roadmap",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI Engineering Roadmap - an educational game by Chadi Ghosn",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "icons": "node scripts/make-icons.mjs",
+    "check-content": "node scripts/check-content.mjs",
+    "outline": "node scripts/make-outline.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
