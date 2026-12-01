@@ -12,7 +12,7 @@ Standards: original wording; learning folder first, then the user's web links, t
 
 ## Order of work
 1. Foundation: DONE (53 lessons + 4 boss levels written, untested)
-2. Machine learning: sklearn topic DONE (6); regression-classification DONE (7); trees-forests DONE (6); model-evaluation DONE (7); next: feature-engineering (6), negative-sampling (6), then bosses fraud-pipeline, tune-forest (builders) and never-flags-fraud (case). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
+2. Machine learning: sklearn topic DONE (6); regression-classification DONE (7); trees-forests DONE (6); model-evaluation DONE (7); feature-engineering DONE (6); next: negative-sampling (6), then bosses fraud-pipeline, tune-forest (builders) and never-flags-fraud (case). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
 3. Deep learning (27 + 4)
 4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
 5. AI agents and MCP (33 + 4)
@@ -28,3 +28,5 @@ Standards: original wording; learning folder first, then the user's web links, t
 - ML/DL lessons use numpy/sklearn/torch in `verify` entries. At the end create a venv in the scratchpad, pip install numpy scikit-learn (and torch/tensorflow only if needed), and run `VERIFY_PYTHON=<venv python> npm run check-content` (the checker uses env var VERIFY_PYTHON, default `python`). Never install into the user's own Python.
 - Builders: the checker brute-forces all setups and flags too-easy (>25% pass) or too-hard (<0.2%).
 - FastAPI/pytest verify entries need `httpx` for TestClient only if used; most API lessons do not run FastAPI.
+- LINK CHECK AT THE END (important): every external `url:` in lessons must be fetched and return 200. Known guesses to verify/fix: feat.engineering sub-pages (categorical-predictors.html, handling-missing-data.html, and any others), onnx.ai, xgboost.readthedocs.io, owasp.org/API-Security, 12factor.net. Replace any 404 with the site root or a verified page. Also confirm `local:` paths exist (the checker warns).
+- Lessons that have `verify` with sklearn/numpy need the scratchpad venv (see above).
