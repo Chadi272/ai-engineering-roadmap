@@ -1,7 +1,7 @@
 import { CODE, NOTE, P, TABLE, arrange, fixbug, lesson, mc, piece, predict } from '../kit.js'
 
-const PT_LOOP = { label: 'PyTorch tutorial: optimizing model parameters', url: 'https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html' }
-const PT_SAVE = { label: 'PyTorch tutorial: save and load the model', url: 'https://pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html' }
+const PT_LOOP = { label: 'PyTorch tutorial: optimizing model parameters', url: 'https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html' }
+const PT_SAVE = { label: 'PyTorch tutorial: save and load the model', url: 'https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html' }
 const MAKEMORE = { label: 'makemore: training loops from scratch (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/makemore' }
 
 export default lesson({

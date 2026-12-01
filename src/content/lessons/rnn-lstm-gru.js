@@ -2,7 +2,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict, snippet } from 
 
 const D2L = { label: 'Dive into Deep Learning, LSTM and GRU (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 const OLAH = { label: 'Understanding LSTM Networks (Chris Olah)', url: 'https://colah.github.io/posts/2015-08-Understanding-LSTMs/' }
-const PT_LSTM = { label: 'PyTorch documentation: nn.LSTM', url: 'https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html' }
+const PT_LSTM = { label: 'PyTorch documentation: nn.LSTM', url: 'https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html' }
 
 export default lesson({
   id: 'rnn-lstm-gru',

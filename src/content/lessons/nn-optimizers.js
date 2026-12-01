@@ -2,7 +2,7 @@ import { CODE, NOTE, P, TABLE, blank, lesson, mc, piece, predict } from '../kit.
 
 const D2L = { label: 'Dive into Deep Learning, optimization algorithms (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 const ADAM = { label: 'Adam: A Method for Stochastic Optimization (original paper)', url: 'https://arxiv.org/abs/1412.6980' }
-const PYTORCH_OPT = { label: 'PyTorch documentation: torch.optim', url: 'https://pytorch.org/docs/stable/optim.html' }
+const PYTORCH_OPT = { label: 'PyTorch documentation: torch.optim', url: 'https://docs.pytorch.org/docs/stable/optim.html' }
 
 export default lesson({
   id: 'nn-optimizers',

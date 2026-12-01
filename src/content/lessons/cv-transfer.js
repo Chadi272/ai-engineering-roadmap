@@ -1,8 +1,8 @@
 import { CODE, FLOW, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, fine-tuning (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const PT_TL = { label: 'PyTorch tutorial: transfer learning for computer vision', url: 'https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html' }
-const TV = { label: 'torchvision: pretrained models', url: 'https://pytorch.org/vision/stable/models.html' }
+const PT_TL = { label: 'PyTorch tutorial: transfer learning for computer vision', url: 'https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html' }
+const TV = { label: 'torchvision: pretrained models', url: 'https://docs.pytorch.org/vision/stable/models.html' }
 
 export default lesson({
   id: 'cv-transfer',

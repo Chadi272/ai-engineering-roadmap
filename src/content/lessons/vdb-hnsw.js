@@ -2,7 +2,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.j
 
 const HNSW = { label: 'Malkov and Yashunin 2016: Hierarchical Navigable Small World graphs (PDF in your folder)', local: '04_Generative_AI/pdfs/Malkov_2016_HNSW_Graphs.pdf' }
 const RETRIEVAL = { label: 'RetrievalTutorials (repo in your folder)', local: '04_Generative_AI/repos/RetrievalTutorials' }
-const QDRANT = { label: 'Qdrant documentation: indexing and HNSW', url: 'https://qdrant.tech/documentation/concepts/indexing/' }
+const QDRANT = { label: 'Qdrant documentation: indexing and HNSW', url: 'https://qdrant.tech/documentation/manage-data/indexing/' }
 
 export default lesson({
   id: 'vdb-hnsw',

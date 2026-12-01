@@ -1,6 +1,6 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
-const FEAT = { label: 'Feature Engineering and Selection: handling missing data', url: 'https://feat.engineering/handling-missing-data.html' }
+const FEAT = { label: 'Feature Engineering and Selection: handling missing data', url: 'https://feat.engineering/08-Handling_Missing_Data.html' }
 const SK = { label: 'scikit-learn: imputation of missing values', url: 'https://scikit-learn.org/stable/modules/impute.html' }
 
 export default lesson({

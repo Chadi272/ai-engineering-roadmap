@@ -122,7 +122,7 @@ export default {
     'When a model does well offline and badly in production, run the offline images through the production code. If the score drops, the pipeline is the culprit, not the data or the model. Share one preprocessing function between training and serving, and test it on saved inputs.',
   points: { cause: 30, fix: 30 },
   goDeeper: [
-    { label: 'torchvision transforms', url: 'https://pytorch.org/vision/stable/transforms.html' },
+    { label: 'torchvision transforms', url: 'https://docs.pytorch.org/vision/stable/transforms.html' },
     { label: 'Your lessons: images as numbers, vision models in production', local: '03_Deep_Learning' },
   ],
 }

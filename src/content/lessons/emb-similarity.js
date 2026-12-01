@@ -1,6 +1,6 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
-const SBERT = { label: 'Sentence Transformers: semantic search and similarity', url: 'https://www.sbert.net/examples/applications/semantic-search/README.html' }
+const SBERT = { label: 'Sentence Transformers: semantic search and similarity', url: 'https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html' }
 const RETRIEVAL = { label: 'RetrievalTutorials (repo in your folder)', local: '04_Generative_AI/repos/RetrievalTutorials' }
 const MIT = { label: 'MIT 18.06 Linear Algebra: dot products and projections', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' }
 

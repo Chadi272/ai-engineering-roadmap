@@ -26,7 +26,12 @@ export default defineConfig({
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      // The whole course is bundled, so the main chunk is a few megabytes.
+      // Raise the precache limit so the app still works fully offline.
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+      },
     }),
   ],
 })

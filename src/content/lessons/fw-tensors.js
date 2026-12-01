@@ -1,6 +1,6 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
-const PT_TENSORS = { label: 'PyTorch tutorial: tensors', url: 'https://pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html' }
+const PT_TENSORS = { label: 'PyTorch tutorial: tensors', url: 'https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html' }
 const D2L = { label: 'Dive into Deep Learning, preliminaries: data manipulation (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 
 export default lesson({

@@ -3,7 +3,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.j
 const D2L = { label: 'Dive into Deep Learning, object detection and semantic segmentation (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 const UNET = { label: 'U-Net: Convolutional Networks for Biomedical Image Segmentation', url: 'https://arxiv.org/abs/1505.04597' }
 const YOLO = { label: 'Ultralytics YOLO documentation', url: 'https://docs.ultralytics.com/' }
-const SAM = { label: 'Segment Anything (Meta AI)', url: 'https://segment-anything.com/' }
+const SAM = { label: 'Segment Anything (Meta AI)', url: 'https://aidemos.meta.com/segment-anything/' }
 
 export default lesson({
   id: 'cv-detection-segmentation',

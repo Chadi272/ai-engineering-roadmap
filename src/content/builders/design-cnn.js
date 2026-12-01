@@ -174,7 +174,7 @@ export default {
   ],
   points: { pass: 40, reflection: 20 },
   goDeeper: [
-    { label: 'torchvision: models and their accuracy, size and speed', url: 'https://pytorch.org/vision/stable/models.html' },
+    { label: 'torchvision: models and their accuracy, size and speed', url: 'https://docs.pytorch.org/vision/stable/models.html' },
     { label: 'Dive into Deep Learning: modern convolutional networks (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' },
   ],
 }

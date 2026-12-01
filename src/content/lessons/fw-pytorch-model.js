@@ -1,6 +1,6 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
-const PT_BUILD = { label: 'PyTorch tutorial: build the neural network', url: 'https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html' }
+const PT_BUILD = { label: 'PyTorch tutorial: build the neural network', url: 'https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html' }
 const D2L = { label: 'Dive into Deep Learning, builders\' guide: layers and modules (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 
 export default lesson({

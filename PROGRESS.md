@@ -42,3 +42,7 @@ Standards: original wording; learning folder first, then the user's web links, t
 - Fixed: br-customization syntax, 8 local paths (nn-zero-to-hero/lectures/...), fe-selection variance answer.
 - Verify python env: scratchpad/verifyenv with numpy, scikit-learn, joblib, pydantic, pytest, requests, fastapi. Pass via VERIFY_PYTHON.
 - NEXT: URL checks, npm run outline, npm run build, browser test.
+- Links: all external URLs respond (23 files updated: 2 broken feat.engineering chapters fixed, PyTorch/Qdrant/sbert/SAM/xgboost moved URLs updated).
+- Build: PASSES. Raised workbox maximumFileSizeToCacheInBytes to 12 MiB (main chunk is 2.5 MB now the whole course is bundled). PWA precaches 13 entries, 2.47 MiB, so it works fully offline.
+- npm run outline: regenerated COURSE-OUTLINE.md.
+- STILL TO DO: browser test pass (phone 375x812 and laptop 1280x800, dark/light, a lesson of each exercise type, one Builder, one Detective, Review/Progress/Library/Settings, export/import), then reset browser localStorage. Then report to Chadi. Hosting for phone install is still undecided - ASK before publishing anything.

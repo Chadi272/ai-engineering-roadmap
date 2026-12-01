@@ -178,7 +178,7 @@ export default {
   ],
   points: { pass: 40, reflection: 20 },
   goDeeper: [
-    { label: 'PyTorch: optimizers and learning rate schedulers', url: 'https://pytorch.org/docs/stable/optim.html' },
+    { label: 'PyTorch: optimizers and learning rate schedulers', url: 'https://docs.pytorch.org/docs/stable/optim.html' },
     { label: 'Dive into Deep Learning: optimization algorithms (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' },
   ],
 }

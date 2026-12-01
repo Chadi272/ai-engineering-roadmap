@@ -1,7 +1,7 @@
 import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.js'
 
 const ONNX = { label: 'ONNX Runtime documentation', url: 'https://onnxruntime.ai/docs/' }
-const PT_QUANT = { label: 'PyTorch documentation: quantization', url: 'https://pytorch.org/docs/stable/quantization.html' }
+const PT_QUANT = { label: 'PyTorch documentation: quantization', url: 'https://docs.pytorch.org/docs/stable/quantization.html' }
 const D2L = { label: 'Dive into Deep Learning, computer vision chapters (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 
 export default lesson({

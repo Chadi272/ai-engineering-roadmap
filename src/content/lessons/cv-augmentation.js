@@ -1,7 +1,7 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, image augmentation (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const TV = { label: 'torchvision: transforming and augmenting images', url: 'https://pytorch.org/vision/stable/transforms.html' }
+const TV = { label: 'torchvision: transforming and augmenting images', url: 'https://docs.pytorch.org/vision/stable/transforms.html' }
 const ALBUMENTATIONS = { label: 'Albumentations: a fast image augmentation library', url: 'https://albumentations.ai/docs/' }
 
 export default lesson({

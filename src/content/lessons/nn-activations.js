@@ -1,7 +1,7 @@
 import { CODE, NOTE, P, TABLE, blank, lesson, mc, piece, predict } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, activation functions (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const PYTORCH_ACT = { label: 'PyTorch documentation: non-linear activations', url: 'https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity' }
+const PYTORCH_ACT = { label: 'PyTorch documentation: non-linear activations', url: 'https://docs.pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity' }
 
 export default lesson({
   id: 'nn-activations',

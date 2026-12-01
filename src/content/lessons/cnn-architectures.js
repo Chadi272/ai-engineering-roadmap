@@ -2,7 +2,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.j
 
 const D2L = { label: 'Dive into Deep Learning, modern convolutional networks (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 const RESNET = { label: 'Deep Residual Learning for Image Recognition (ResNet paper)', url: 'https://arxiv.org/abs/1512.03385' }
-const TORCHVISION = { label: 'torchvision: pretrained models', url: 'https://pytorch.org/vision/stable/models.html' }
+const TORCHVISION = { label: 'torchvision: pretrained models', url: 'https://docs.pytorch.org/vision/stable/models.html' }
 
 export default lesson({
   id: 'cnn-architectures',

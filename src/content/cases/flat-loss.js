@@ -119,7 +119,7 @@ export default {
     'A loss stuck at ln(number of classes) means the model is guessing. Check the learning rate first, then the update (is `optimizer.step()` called?), then the data. A tiny-batch overfitting test is the fastest way to tell a broken setup from a hard problem.',
   points: { cause: 30, fix: 30 },
   goDeeper: [
-    { label: 'PyTorch tutorial: optimizing model parameters', url: 'https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html' },
+    { label: 'PyTorch tutorial: optimizing model parameters', url: 'https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html' },
     { label: 'Your lessons: gradient descent and learning rates, the training loop', local: '03_Deep_Learning' },
   ],
 }

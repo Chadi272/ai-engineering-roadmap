@@ -1,6 +1,6 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
-const FEAT = { label: 'Feature Engineering and Selection: encoding categorical predictors', url: 'https://feat.engineering/categorical-predictors.html' }
+const FEAT = { label: 'Feature Engineering and Selection: encoding categorical predictors', url: 'https://feat.engineering/05-Encoding_Categorical_Predictors.html' }
 const SK = { label: 'scikit-learn: encoding categorical features', url: 'https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features' }
 
 export default lesson({

@@ -2,7 +2,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.j
 
 const RERANK = { label: 'RAG_Techniques: reranking (notebook in your folder)', local: '04_Generative_AI/repos/RAG_Techniques/all_rag_techniques/reranking.ipynb' }
 const SURVEY = { label: 'Gao et al. 2023: RAG survey (PDF in your folder)', local: '04_Generative_AI/pdfs/Gao_2023_RAG_Survey.pdf' }
-const SBERT_CE = { label: 'Sentence Transformers: cross-encoders', url: 'https://www.sbert.net/examples/applications/cross-encoder/README.html' }
+const SBERT_CE = { label: 'Sentence Transformers: cross-encoders', url: 'https://www.sbert.net/examples/cross_encoder/applications/README.html' }
 
 export default lesson({
   id: 'rag-retrieval-rerank',

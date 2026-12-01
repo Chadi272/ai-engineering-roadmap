@@ -133,5 +133,5 @@ export default lesson({
     'Random forests lower variance with independent deep trees. Boosting lowers bias with sequential shallow ones.',
     'Use early stopping on a validation set to stop adding trees before the model fits noise.',
   ],
-  goDeeper: [ESL, SK, { label: 'XGBoost documentation', url: 'https://xgboost.readthedocs.io/' }],
+  goDeeper: [ESL, SK, { label: 'XGBoost documentation', url: 'https://xgboost.readthedocs.io/en/stable/' }],
 })

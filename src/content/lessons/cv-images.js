@@ -2,7 +2,7 @@ import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.j
 
 const D2L = { label: 'Dive into Deep Learning, computer vision (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 const CS231N = { label: 'Stanford CS231n: image classification', url: 'https://cs231n.github.io/classification/' }
-const TV = { label: 'torchvision transforms', url: 'https://pytorch.org/vision/stable/transforms.html' }
+const TV = { label: 'torchvision transforms', url: 'https://docs.pytorch.org/vision/stable/transforms.html' }
 
 export default lesson({
   id: 'cv-images',
