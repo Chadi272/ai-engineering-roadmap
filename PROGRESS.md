@@ -30,3 +30,9 @@ Standards: original wording; learning folder first, then the user's web links, t
 - FastAPI/pytest verify entries need `httpx` for TestClient only if used; most API lessons do not run FastAPI.
 - LINK CHECK AT THE END (important): every external `url:` in lessons must be fetched and return 200. Known guesses to verify/fix: feat.engineering sub-pages (categorical-predictors.html, handling-missing-data.html, and any others), onnx.ai, xgboost.readthedocs.io, owasp.org/API-Security, 12factor.net. Replace any 404 with the site root or a verified page. Also confirm `local:` paths exist (the checker warns).
 - Lessons that have `verify` with sklearn/numpy need the scratchpad venv (see above).
+
+
+## LATEST CHECKPOINT
+- DONE: Foundation, Machine learning, Deep learning (all lessons + bosses). GenAI: llm-fundamentals (8), prompt-engineering (10), embeddings-vectordb (7), rag-architecture first 3 (rag-simple, rag-chunking, rag-retrieval-rerank).
+- NEXT (in order): rag-query-transform, rag-fusion-hybrid, rag-context-compression, rag-adaptive-self-crag, rag-graph, rag-multimodal-structured; then fine-tuning (7: ft-*), rag-eval (7: reval-* except chunk-overlap), GenAI bosses (builder adapt-model; cases invented-policy, missed-answer); then Agents/MCP (33 lessons + 4 bosses); then Cloud (47 lessons + 4 bosses).
+- Testing still deferred until all content exists (user instruction). Known fix needed in final pass: re-verify all py:true numbers (one earlier arithmetic slip was caught).
