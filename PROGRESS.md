@@ -36,3 +36,9 @@ Standards: original wording; learning folder first, then the user's web links, t
 - DONE: Foundation, Machine learning, Deep learning (all lessons + bosses). GenAI: llm-fundamentals (8), prompt-engineering (10), embeddings-vectordb (7), rag-architecture first 3 (rag-simple, rag-chunking, rag-retrieval-rerank).
 - rag-architecture DONE (9). fine-tuning DONE (7 ft-*). rag-eval DONE (7 reval-* + chunk-overlap). ALL 49 GENAI LESSONS DONE. GENAI MODULE COMPLETE (49 lessons + 4 bosses). AGENTS in progress: agentic-ai DONE (7 ag-*). multi-agent DONE (6 ma-*). mcp DONE (8 mcp-*). tool-calling DONE (6 tc-*). workflow-automation DONE (6 wf-*). ALL 33 AGENT LESSONS DONE. AGENTS MODULE COMPLETE (33 lessons + 4 bosses). CLOUD in progress: azure-openai DONE (7 ao-*). bedrock DONE (6 br-*). foundry DONE (6 fd-*). security-governance DONE (8 sg-*). deploy-monitor DONE (8 dm-*). copilot-studio DONE (6 cs-*). containers DONE (6 ct-*). ALL 47 CLOUD LESSONS DONE. CLOUD MODULE COMPLETE (47 lessons + 4 bosses). ALL CONTENT WRITTEN: 247 lessons + 24 boss levels across 6 modules. NEXT: final verification phase (npm run check-content, venv with numpy/sklearn via VERIFY_PYTHON, URL checks, npm run outline, npm run build, browser test).
 - Testing still deferred until all content exists (user instruction). Known fix needed in final pass: re-verify all py:true numbers (one earlier arithmetic slip was caught).
+
+## VERIFICATION PHASE
+- check-content: ALL CHECKS PASSED (247/247 lessons, 12+12 bosses, 1495 questions, 471 answers verified by running code, all 12 builders feasible 0.3-6.5%).
+- Fixed: br-customization syntax, 8 local paths (nn-zero-to-hero/lectures/...), fe-selection variance answer.
+- Verify python env: scratchpad/verifyenv with numpy, scikit-learn, joblib, pydantic, pytest, requests, fastapi. Pass via VERIFY_PYTHON.
+- NEXT: URL checks, npm run outline, npm run build, browser test.

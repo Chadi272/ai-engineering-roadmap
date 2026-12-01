@@ -1,7 +1,7 @@
 import { CODE, FLOW, NOTE, P, TABLE, lesson, mc, piece, predict } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, numerical stability, initialization and batch normalization (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const MAKEMORE = { label: 'makemore lectures on initialization and batch norm (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/makemore' }
+const MAKEMORE = { label: 'makemore lectures on initialization and batch norm (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/makemore' }
 const BN = { label: 'Batch Normalization (original paper)', url: 'https://arxiv.org/abs/1502.03167' }
 
 export default lesson({

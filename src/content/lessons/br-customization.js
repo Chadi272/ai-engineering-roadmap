@@ -115,8 +115,8 @@ export default lesson({
           ['Marginally better, volume low', 'Stay on the base model: the serving cost outweighs it'],
           ['Better on target tasks, worse elsewhere', 'Check for catastrophic forgetting with a regression set'],
           ['No better', 'The data, not the service, is the problem'],
-        ],
-      ),
+        ),
+      ],
       mc(
         'q5',
         'A custom model scores 0.88 against the base model\'s 0.86 with a good prompt, at 2,000 calls a day. What is the sensible decision?',

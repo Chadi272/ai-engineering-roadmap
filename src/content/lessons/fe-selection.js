@@ -42,10 +42,10 @@ export default lesson({
         'q2',
         'What does this print for the variance of each column?',
         'import statistics as st\n\ncolumns = {"constant": [5, 5, 5, 5], "useful": [1, 4, 2, 9]}\nprint({name: round(st.pvariance(vals), 2) for name, vals in columns.items()})',
-        ["{'constant': 0.0, 'useful': 8.5}", 'A column that never changes has variance 0, so it cannot help to tell examples apart. The "useful" column varies, with a variance of 8.5.'],
+        ["{'constant': 0, 'useful': 9.5}", 'A column that never changes has variance 0, so it cannot help to tell examples apart. The "useful" column has a mean of 4 and deviations of −3, 0, −2 and 5, so its variance is (9 + 0 + 4 + 25) ÷ 4 = 9.5.'],
         [
-          ["{'constant': 5.0, 'useful': 4.0}", 'The constant column has no spread. Its variance is 0, not its value.'],
-          ["{'constant': 8.5, 'useful': 0.0}", 'The two are swapped. The constant column has the zero variance.'],
+          ["{'constant': 5.0, 'useful': 4.0}", 'Those are the constant value and the mean of the second column, not variances.'],
+          ["{'constant': 9.5, 'useful': 0}", 'The two are swapped. The constant column has the zero variance.'],
           ["{'constant': 0, 'useful': 0}", 'The second column does vary, so its variance is above zero.'],
         ],
         { py: true },

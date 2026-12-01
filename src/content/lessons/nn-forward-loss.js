@@ -1,7 +1,7 @@
 import { CODE, FLOW, NOTE, P, TABLE, arrange, fixbug, lesson, mc, piece, predict } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, forward propagation and loss (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const MICROGRAD = { label: 'micrograd: a tiny neural network engine (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/micrograd' }
+const MICROGRAD = { label: 'micrograd: a tiny neural network engine (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/micrograd' }
 
 export default lesson({
   id: 'nn-forward-loss',

@@ -1,7 +1,7 @@
 import { CODE, NOTE, P, TABLE, lesson, mc, piece, predict, snippet } from '../kit.js'
 
 const PT_AUTOGRAD = { label: 'PyTorch tutorial: automatic differentiation with autograd', url: 'https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html' }
-const MICROGRAD = { label: 'micrograd: an autograd engine in about 100 lines (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/micrograd' }
+const MICROGRAD = { label: 'micrograd: an autograd engine in about 100 lines (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/micrograd' }
 
 export default lesson({
   id: 'fw-autograd',

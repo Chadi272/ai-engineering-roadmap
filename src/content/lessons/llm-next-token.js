@@ -1,7 +1,7 @@
 import { CODE, FLOW, NOTE, P, TABLE, arrange, lesson, mc, piece, predict } from '../kit.js'
 
 const CS336 = { label: 'Stanford CS336: Language Modeling from Scratch', url: 'https://cs336.stanford.edu/' }
-const MAKEMORE = { label: 'makemore: a character-level language model (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/makemore' }
+const MAKEMORE = { label: 'makemore: a character-level language model (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/makemore' }
 const D2L = { label: 'Dive into Deep Learning, language models (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 
 export default lesson({

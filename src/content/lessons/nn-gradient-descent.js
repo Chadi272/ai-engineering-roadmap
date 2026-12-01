@@ -1,7 +1,7 @@
 import { CODE, NOTE, P, TABLE, fixbug, lesson, mc, piece, predict, snippet } from '../kit.js'
 
 const D2L = { label: 'Dive into Deep Learning, optimization and gradient descent (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
-const MICROGRAD = { label: 'micrograd: training loop (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/micrograd' }
+const MICROGRAD = { label: 'micrograd: training loop (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/micrograd' }
 
 export default lesson({
   id: 'nn-gradient-descent',

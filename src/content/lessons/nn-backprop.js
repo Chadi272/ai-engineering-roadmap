@@ -1,6 +1,6 @@
 import { CODE, FLOW, NOTE, P, TABLE, arrange, lesson, mc, piece, predict } from '../kit.js'
 
-const MICROGRAD = { label: 'micrograd: backpropagation in about 100 lines (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/micrograd' }
+const MICROGRAD = { label: 'micrograd: backpropagation in about 100 lines (repo in your folder)', local: '03_Deep_Learning/repos/nn-zero-to-hero/lectures/micrograd' }
 const D2L = { label: 'Dive into Deep Learning, backpropagation (PDF in your folder)', local: '03_Deep_Learning/pdfs/Dive_into_Deep_Learning.pdf' }
 
 export default lesson({
