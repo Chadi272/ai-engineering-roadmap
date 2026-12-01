@@ -12,7 +12,7 @@ Standards: original wording; learning folder first, then the user's web links, t
 
 ## Order of work
 1. Foundation: DONE (53 lessons + 4 boss levels written, untested)
-2. Machine learning: DONE (38 lessons + 4 bosses; sklearn topic DONE (6); regression-classification DONE (7); trees-forests DONE (6); model-evaluation DONE (7); feature-engineering DONE (6); negative-sampling DONE (6)). DEEP LEARNING in progress: neural-networks topic DONE (8 lessons: nn-*). tf-pytorch topic DONE (6 fw-*). cnn-rnn DONE (7), computer-vision DONE (6) = all 27 DL lessons written. NEXT: 4 DL bosses (builders design-cnn, training-recipe; cases flat-loss, preprocessing-mismatch). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
+2. Machine learning: DONE (38 lessons + 4 bosses; sklearn topic DONE (6); regression-classification DONE (7); trees-forests DONE (6); model-evaluation DONE (7); feature-engineering DONE (6); negative-sampling DONE (6)). DEEP LEARNING in progress: neural-networks topic DONE (8 lessons: nn-*). tf-pytorch topic DONE (6 fw-*). cnn-rnn DONE (7), computer-vision DONE (6) = all 27 DL lessons written. 4 DL bosses DONE. DEEP LEARNING COMPLETE (27 lessons + 4 bosses). NEXT: Generative AI (49 lessons: llm-fundamentals 8, prompt-engineering 10, embeddings-vectordb 7, rag-architecture 9, fine-tuning 7, rag-eval 7 more; chunk-overlap already written) + bosses (builder adapt-model; cases invented-policy, missed-answer). Original line: (38 lessons + 4 bosses; `leakage-churn` case exists)
 3. Deep learning (27 + 4)
 4. Generative AI (49 + 4; `chunk-overlap` lesson and `policy-chatbot` builder exist)
 5. AI agents and MCP (33 + 4)
