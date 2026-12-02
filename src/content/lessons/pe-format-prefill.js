@@ -35,7 +35,7 @@ export default lesson({
         P('Even with clear instructions, models sometimes wrap JSON in a markdown code fence, add a friendly sentence before or after, or leave a trailing comma. Defensive code handles this: strip fences, find the first `{` and last `}`, parse with `json.loads`, and **catch the error** and retry or fall back when parsing fails.'),
         TABLE(
           ['Model wrote', 'Problem'],
-          ['```json\\n{...}\\n```', 'Code fence around the JSON'],
+          ['A fenced block: three backticks, the word json, the object, three backticks', 'Code fence around the JSON'],
           ['Here is the result: {...}', 'Text before the JSON'],
           ['{"a": 1,}', 'Trailing comma (invalid JSON)'],
         ),

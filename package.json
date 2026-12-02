@@ -10,6 +10,8 @@
     "preview": "vite preview --host",
     "icons": "node scripts/make-icons.mjs",
     "check-content": "node scripts/check-content.mjs",
+    "check-render": "node scripts/check-render.mjs",
+    "check-links": "node scripts/check-links.mjs",
     "outline": "node scripts/make-outline.mjs"
   },
   "dependencies": {

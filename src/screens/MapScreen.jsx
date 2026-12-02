@@ -1,4 +1,4 @@
-import { MODULES, moduleLessonCount } from '../content/modules.js'
+import { MODULES } from '../content/modules.js'
 import { readyItems } from '../content/index.js'
 import { useStore } from '../state.jsx'
 import { go } from '../router.js'
@@ -10,10 +10,11 @@ export default function MapScreen() {
   const { state, play } = useStore()
   const status = (m) => {
     const items = readyItems(m.id, state)
-    const planned = moduleLessonCount(m) + 4
-    if (items.length === 0) return { kind: 'soon', text: 'Not written yet' }
-    if (items.length >= planned && items.every((i) => i.done)) return { kind: 'done', text: 'Complete' }
-    return { kind: 'ready', text: `${items.length} of ${planned} written` }
+    if (items.length === 0) return { kind: 'soon', text: 'Nothing here yet' }
+    const done = items.filter((i) => i.done).length
+    if (done === items.length) return { kind: 'done', text: 'Complete' }
+    if (done === 0) return { kind: 'ready', text: `${items.length} levels to play` }
+    return { kind: 'ready', text: `${done} of ${items.length} done` }
   }
   return (
     <div className="screen map-screen">
@@ -63,7 +64,7 @@ export default function MapScreen() {
         })}
       </svg>
       <p className="legend muted small">
-        <span className="dot ready" /> being written <span className="dot done" /> complete <span className="dot soon" /> not written yet
+        <span className="dot ready" /> still to finish <span className="dot done" /> complete
       </p>
       <p className="signature center">AI Engineering Roadmap · by Chadi Ghosn</p>
     </div>

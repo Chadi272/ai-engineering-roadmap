@@ -47,6 +47,45 @@ Standards: original wording; learning folder first, then the user's web links, t
 - npm run outline: regenerated COURSE-OUTLINE.md.
 - STILL TO DO: browser test pass (phone 375x812 and laptop 1280x800, dark/light, a lesson of each exercise type, one Builder, one Detective, Review/Progress/Library/Settings, export/import), then reset browser localStorage. Then report to Chadi. Hosting for phone install is still undecided - ASK before publishing anything.
 
+## FULL TEST PASS (2026-12-02)
+Round 2 of testing, after the user asked for a thorough pass. New checker: `npm run check-render`
+(scripts/check-render.mjs) catches what only shows up on screen — markers printed raw, duplicate
+React keys, identical answer options, missing diagrams.
+
+Bugs found and fixed:
+1. `.option` was `display: flex; flex-direction: column`, so `code` and bold inside an answer option
+   became separate rows. 126 options read as three broken lines. Now `display: block`; the Builder's
+   label-over-description options opt in with `.option.stack`.
+2. Same flex problem in `.hint` and `.hints p`: 40 hints. Wrapped the rich text in a span.
+3. `DataTable` printed cells raw, so 160 table cells showed literal `**` and backticks. Now `rich()`.
+4. `.bar { flex: 1 }` inside the column-flex `.mod-progress` gave every per-module progress bar
+   height 0. Scoped `flex: 1` to `.lesson-top .bar`.
+5. Builder reflection half-points could be fractional (e.g. 37.5) and changed after a reload, because
+   `sanitize` floors them. Now `Math.round`.
+6. Review had no session cap: "Practice all 1495 questions". Capped at 20, due ones longest-waiting
+   first. Its empty state pointed at Generative AI, not Foundation.
+7. Review and the test-out asked questions like "what does the endpoint above return?" with nothing
+   above them. Review now offers the lesson text behind a "Remind me" toggle (`QUESTIONS` carries
+   `teach`); the test-out, which must be answered cold, filters those questions out (`standsAlone`).
+8. Map, Module, Progress and Settings still used authoring language ("57 of 57 written", "Sample
+   build 0.1"). All now learner-facing.
+9. Module page opened every written topic at once; now opens the topic you are on.
+10. Tables with 3+ columns were squeezed to ~75px per column on a phone (a row 302px tall). They now
+    get a readable min-width, scroll sideways, and show a hint only when they actually scroll.
+11. Builder slot buttons and option radios had no accessible name (grid/flex layout). Added aria-label.
+12. Two content fixes the render check caught: a markdown code fence inside a table cell in
+    pe-format-prefill, and backticks in two mono options in test-fixtures-mocks.
+
+Verified in the browser (dark + light, 375x812 + 1280x800): splash, map, module, a full 6-piece lesson
+covering all six exercise types with wrong-answer and retry paths, Builder fail -> pass -> reflection,
+Detective evidence/pin/hints/two-part verdict, Review session + spaced-repetition boxes, test-out,
+Library search, Progress, Settings export -> reset -> import round-trip (exact), bad-import error.
+
+NOT verifiable here: the service worker. The Claude browser pane refuses to register ANY service
+worker (an empty one fails too), so offline and install must be checked on a real browser once hosted.
+Evidence it will work: sw.js precaches all 11 built files, and the app makes zero network requests at
+runtime (checked) - no fonts, no CDN, no analytics.
+
 ## COMPLETE
 - Library: 135 glossary terms + 8 cheat sheets (src/content/library.js). No longer a sample.
 - Test-out check: BUILT. src/content/testout.js samples 2 questions per topic from that module's own

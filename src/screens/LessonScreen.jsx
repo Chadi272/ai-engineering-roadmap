@@ -4,32 +4,8 @@ import { getModule } from '../content/modules.js'
 import { useStore } from '../state.jsx'
 import { back, go } from '../router.js'
 import { Exercise } from '../components/Exercises.jsx'
-import { DataTable, Diagram, Flow } from '../components/Diagrams.jsx'
-import { Code, Deep, GoDeeper, Icon, PageHeader, ProgressBar, rich } from '../components/ui.jsx'
-
-function Teach({ teach }) {
-  return (
-    <article className="teach">
-      <h2>{teach.title}</h2>
-      {teach.blocks.map((b, i) => {
-        if (b.t === 'p') return <p key={i}>{rich(b.text)}</p>
-        if (b.t === 'code') return <Code key={i}>{b.code}</Code>
-        if (b.t === 'diagram') return <Diagram key={i} name={b.name} />
-        if (b.t === 'flow') return <Flow key={i} steps={b.steps} />
-        if (b.t === 'table') return <DataTable key={i} head={b.head} rows={b.rows} />
-        if (b.t === 'list') return <ul key={i} className="bullets">{b.items.map((it, k) => <li key={k}>{rich(it)}</li>)}</ul>
-        if (b.t === 'callout') return <p key={i} className="callout"><Icon name="info" size={18} /> <span>{rich(b.text)}</span></p>
-        return null
-      })}
-      {teach.deepDive && (
-        <Deep>
-          {teach.deepDive.map((t, i) => <p key={i}>{rich(t)}</p>)}
-        </Deep>
-      )}
-      <GoDeeper links={teach.goDeeper} />
-    </article>
-  )
-}
+import Teach from '../components/Teach.jsx'
+import { GoDeeper, Icon, PageHeader, ProgressBar, rich } from '../components/ui.jsx'
 
 export default function LessonScreen({ id }) {
   const lesson = LESSONS[id]

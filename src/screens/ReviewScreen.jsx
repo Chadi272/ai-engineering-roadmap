@@ -4,7 +4,11 @@ import { todayStr } from '../backup.js'
 import { useStore } from '../state.jsx'
 import { go } from '../router.js'
 import { Exercise } from '../components/Exercises.jsx'
-import { Icon, PageHeader, ProgressBar } from '../components/ui.jsx'
+import { TeachBlocks } from '../components/Teach.jsx'
+import { Deep, Icon, PageHeader, ProgressBar } from '../components/ui.jsx'
+
+// One sitting, so a review never turns into hundreds of questions in a row.
+const SESSION = 20
 
 export default function ReviewScreen() {
   const { state, dispatch, play } = useStore()
@@ -15,10 +19,12 @@ export default function ReviewScreen() {
   const known = Object.keys(state.review).filter((q) => QUESTIONS[q])
   const today = todayStr()
   const due = known.filter((q) => state.review[q].due <= today)
+  // The ones waiting longest come first, so nothing sits due for weeks.
+  const oldestFirst = [...due].sort((a, b) => (state.review[a].due < state.review[b].due ? -1 : 1))
 
   const start = (list) => {
     play('click')
-    setQueue([...list].sort(() => Math.random() - 0.5))
+    setQueue([...list].sort(() => Math.random() - 0.5).slice(0, SESSION))
     setPos(0)
     setRight(0)
   }
@@ -59,6 +65,12 @@ export default function ReviewScreen() {
               setPos((p) => p + 1)
             }}
           />
+          {q.teach && (
+            <Deep title={`Remind me: ${q.teach.title}`}>
+              <p className="small muted">From the lesson "{q.lessonTitle}". Trying to recall it first is what makes the review work.</p>
+              <TeachBlocks blocks={q.teach.blocks} />
+            </Deep>
+          )}
         </div>
       </div>
     )
@@ -71,7 +83,7 @@ export default function ReviewScreen() {
         <section className="card empty">
           <h2>Finish a lesson to fill your review</h2>
           <p className="muted">Every question from the lessons you complete lands here and comes back at the right moment.</p>
-          <button className="btn primary" onClick={() => go('/module/genai')}>Open Generative AI</button>
+          <button className="btn primary" onClick={() => go('/module/foundation')}>Start with Foundation</button>
         </section>
       ) : (
         <>
@@ -79,10 +91,15 @@ export default function ReviewScreen() {
             <div className="stat"><b>{due.length}</b><span>due now</span></div>
             <div className="stat"><b>{known.length}</b><span>in your review</span></div>
           </div>
-          <button className="btn primary block" onClick={() => start(due)} disabled={due.length === 0}>
-            {due.length ? `Review ${due.length} due now` : 'Nothing due right now'}
+          <button className="btn primary block" onClick={() => start(oldestFirst.slice(0, SESSION))} disabled={due.length === 0}>
+            {due.length ? `Review ${Math.min(due.length, SESSION)} due now` : 'Nothing due right now'}
           </button>
-          <button className="btn ghost block" onClick={() => start(known)}>Practice all {known.length} questions</button>
+          <button className="btn ghost block" onClick={() => start(known)}>Practice {Math.min(known.length, SESSION)} at random</button>
+          <p className="small muted center">
+            {due.length > SESSION
+              ? `${due.length} are due in total. A session is ${SESSION} questions, longest-waiting first, so come back for the rest.`
+              : `A session is at most ${SESSION} questions.`}
+          </p>
         </>
       )}
     </div>

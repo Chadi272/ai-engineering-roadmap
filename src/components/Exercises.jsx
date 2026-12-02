@@ -132,7 +132,7 @@ function SnippetBody({ item, submit, locked }) {
           <Icon name="bulb" size={16} /> {hint ? 'Hide hint' : 'Show a hint'}
         </button>
       )}
-      {hint && <p className="hint">{rich(item.hint)}</p>}
+      {hint && <p className="hint"><Icon name="bulb" size={16} /> <span>{rich(item.hint)}</span></p>}
       {!locked && <button className="btn primary block" onClick={check}>Check</button>}
     </>
   )
@@ -156,7 +156,8 @@ function ArrangeBody({ item, submit, locked }) {
     if (placed.length < item.lines.length) return setErr('Place every line first.')
     if (item.solutions.some((s) => s.join() === placed.join())) return submit(true, item.explain.correct)
     const best = Math.max(...item.solutions.map((s) => s.filter((id, i) => placed[i] === id).length))
-    submit(false, `${item.explain.wrongDefault} ${best} of ${item.lines.length} lines are in the right place.`)
+    const score = best === 1 ? `1 of ${item.lines.length} lines is` : `${best} of ${item.lines.length} lines are`
+    submit(false, `${item.explain.wrongDefault} ${score} in the right place.`)
   }
   return (
     <>

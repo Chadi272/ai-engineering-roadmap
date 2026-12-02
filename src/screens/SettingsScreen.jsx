@@ -120,7 +120,11 @@ export default function SettingsScreen() {
         <h2>About</h2>
         <p><b>AI Engineering Roadmap</b></p>
         <p className="signature-line">by Chadi Ghosn</p>
-        <p className="muted small">Sample build 0.1: one finished lesson, one Builder challenge and one Detective case. The lessons are written in original words, based on the learning folder, your web links and official documentation.</p>
+        <p className="muted small">
+          Six modules: 247 lessons, 12 Builder challenges and 12 Detective cases. Everything is written in original words,
+          based on your learning folder, your own web links and official documentation.
+        </p>
+        <p className="muted small">The whole course is stored on this device, so it works with no connection.</p>
       </section>
     </div>
   )

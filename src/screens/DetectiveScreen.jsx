@@ -172,7 +172,7 @@ export default function DetectiveScreen({ id }) {
                 </div>
                 <div className="hint-box">
                   {c.hints.slice(0, hints).map((h, i) => (
-                    <p key={i} className="hint"><Icon name="bulb" size={16} /> {h}</p>
+                    <p key={i} className="hint"><Icon name="bulb" size={16} /> <span>{rich(h)}</span></p>
                   ))}
                   {hints < c.hints.length && (
                     <button className="btn ghost small" onClick={() => { play('click'); setHints((n) => n + 1) }}>
@@ -218,7 +218,7 @@ export default function DetectiveScreen({ id }) {
                     <Icon name={got ? 'check' : 'pin'} size={16} />
                     <span>
                       <b>{clueIndex[k.id]?.text}</b>
-                      <span className="small muted">{got ? 'You pinned this. ' : 'Worth pinning. '}{k.why}</span>
+                      <span className="small muted">{got ? 'You pinned this. ' : 'Worth pinning. '}{rich(k.why)}</span>
                     </span>
                   </li>
                 )

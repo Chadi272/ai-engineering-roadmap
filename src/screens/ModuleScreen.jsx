@@ -1,4 +1,4 @@
-import { BOSSES, getModule, moduleLessonCount } from '../content/modules.js'
+import { BOSSES, getModule } from '../content/modules.js'
 import { BUILDERS, CASES, LESSONS } from '../content/index.js'
 import { buildTestOut, PER_TOPIC } from '../content/testout.js'
 import { useStore } from '../state.jsx'
@@ -29,9 +29,17 @@ export default function ModuleScreen({ id }) {
   const m = getModule(id)
   if (!m) return <div className="screen"><PageHeader title="Module not found" onBack={() => back('/')} /></div>
   const boss = BOSSES[m.id]
-  const planned = moduleLessonCount(m)
+  const bossIds = [...boss.builder, ...boss.detective].map((b) => b.id)
   const written = m.topics.reduce((n, t) => n + t.lessons.filter((l) => LESSONS[l.id]).length, 0)
+  const lessonsDone = m.topics.reduce((n, t) => n + t.lessons.filter((l) => LESSONS[l.id] && state.lessons[l.id]).length, 0)
+  const bossesDone = bossIds.filter((b) => state.challenges[b]?.done).length
   const testOut = buildTestOut(m.id)
+  const topicComplete = (t) => {
+    const ls = t.lessons.filter((l) => LESSONS[l.id])
+    return ls.length > 0 && ls.every((l) => state.lessons[l.id])
+  }
+  // Open the topic you are on, so the page is not six long lists at once.
+  const openTopic = (m.topics.find((t) => !topicComplete(t)) || m.topics[0])?.id
 
   const bossRow = (kind, b, n) => {
     const data = kind === 'builder' ? BUILDERS[b.id] : CASES[b.id]
@@ -53,7 +61,7 @@ export default function ModuleScreen({ id }) {
     <div className="screen">
       <PageHeader title={`${m.num}. ${m.name}`} sub={m.blurb} onBack={() => go('/')} />
       <p className="small muted">
-        {m.topics.length} topics · {planned} lessons planned, {written} written · 2 Builder challenges and 2 Detective cases
+        {m.topics.length} topics · {lessonsDone} of {written} lessons done · {bossesDone} of {bossIds.length} boss levels passed
       </p>
 
       <section className="card">
@@ -71,13 +79,14 @@ export default function ModuleScreen({ id }) {
       <h2 className="section-title">Topics</h2>
       <div className="list">
         {m.topics.map((t) => {
-          const done = t.lessons.filter((l) => LESSONS[l.id]).length
+          const here = t.lessons.filter((l) => LESSONS[l.id])
+          const done = here.filter((l) => state.lessons[l.id]).length
           return (
-            <details key={t.id} className="topic" open={done > 0}>
+            <details key={t.id} className="topic" open={t.id === openTopic}>
               <summary>
                 <span className="grow">
                   <span className="topic-name">{t.name}{t.added && <span className="tag">added</span>}</span>
-                  <span className="row-sub">{t.lessons.length} lessons · {done} written</span>
+                  <span className="row-sub">{done} of {here.length} lessons done</span>
                 </span>
               </summary>
               <div className="list topic-lessons">

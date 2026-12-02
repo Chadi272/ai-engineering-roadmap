@@ -32,7 +32,7 @@ export default function ProgressScreen() {
       </div>
 
       <h2 className="section-title">By module</h2>
-      <p className="small muted">Counted against the full plan. Lessons that are not written yet count as not done.</p>
+      <p className="small muted">Every lesson and boss level in the module counts. Topics you pass in a test-out check count as done.</p>
       <div className="list">
         {MODULES.map((m) => {
           const bossIds = [...BOSSES[m.id].builder, ...BOSSES[m.id].detective].map((b) => b.id)

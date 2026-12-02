@@ -9,7 +9,7 @@
 // through the content checker, including the ones whose answers are proven by
 // running code.
 
-import { LESSONS } from './index.js'
+import { LESSONS, standsAlone } from './index.js'
 import { getModule } from './modules.js'
 
 export const PER_TOPIC = 2
@@ -24,13 +24,14 @@ function hash(s) {
   return h >>> 0
 }
 
-// Prefer questions that stand on their own: a question that says "what does
-// this print" with its own code is fine, but one that leans on the paragraph
-// above it is not, so we skip the first piece of each lesson.
+// Only questions that stand on their own: a question that says "what does this
+// print" with its own code is fine, but one that leans on the paragraph above
+// it is not. So we skip the first piece of each lesson, and any question whose
+// wording points at something on the lesson page.
 function candidatesFor(lesson) {
   return lesson.pieces
     .map((p, i) => ({ i, exercise: p.exercise }))
-    .filter(({ i, exercise }) => i > 0 && exercise.type !== 'arrange')
+    .filter(({ i, exercise }) => i > 0 && exercise.type !== 'arrange' && standsAlone(exercise))
 }
 
 /**

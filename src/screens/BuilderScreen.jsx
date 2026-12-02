@@ -77,7 +77,7 @@ export default function BuilderScreen({ id }) {
   const reflectionItem = reflection && { type: 'choice', prompt: reflection.prompt, options: reflection.options, answer: reflection.answer, explain: reflection.explain }
 
   const finish = ({ firstTry, revealed }) => {
-    const pts = def.points.pass + (revealed ? 0 : firstTry ? def.points.reflection : def.points.reflection / 2)
+    const pts = def.points.pass + (revealed ? 0 : firstTry ? def.points.reflection : Math.round(def.points.reflection / 2))
     dispatch({ type: 'challenge', id, kind: 'builder', done: true, points: pts })
     if (!alreadyDone) flash(`Challenge passed: +${pts} points`, 'points')
     play('complete')
@@ -111,7 +111,7 @@ export default function BuilderScreen({ id }) {
                     <span className="slot-value">{s.value}</span>
                   </div>
                 ) : (
-                  <button className="slot" onClick={() => { play('click'); setSheet(s.id) }}>
+                  <button className="slot" aria-label={`${s.label}: ${slotText(s)}. Change it.`} onClick={() => { play('click'); setSheet(s.id) }}>
                     <span className="slot-label">{s.label}</span>
                     <span className="slot-value">{slotText(s)}</span>
                     <Icon name="chevron" size={18} className="muted" />
@@ -124,7 +124,7 @@ export default function BuilderScreen({ id }) {
             <button className="btn ghost" onClick={() => change(def.defaults)}>Reset</button>
             <button className="btn primary grow" onClick={run}><Icon name="play" size={18} /> Run</button>
           </div>
-          <p className="small muted note">{def.note}</p>
+          <p className="small muted note">{rich(def.note)}</p>
         </div>
 
         <div>
@@ -150,7 +150,7 @@ export default function BuilderScreen({ id }) {
               {!result.passed && (
                 <div className="hints">
                   {def.metrics.filter((m) => result.scores[m.id] < m.goal).map((m) => (
-                    <p key={m.id}><Icon name="bulb" size={16} /> {def.hints[m.id]}</p>
+                    <p key={m.id}><Icon name="bulb" size={16} /> <span>{rich(def.hints[m.id])}</span></p>
                   ))}
                 </div>
               )}
@@ -167,14 +167,14 @@ export default function BuilderScreen({ id }) {
                     <tr key={l.slot}>
                       <td>
                         <b>{l.slot}</b>
-                        <span className="small muted">{l.text}</span>
+                        <span className="small muted">{rich(l.text)}</span>
                       </td>
                       {def.metrics.map((m) => <td key={m.id}>{sign(l.d[m.id] ?? 0)}</td>)}
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="small muted">{def.baseNote}</p>
+              <p className="small muted">{rich(def.baseNote)}</p>
             </section>
           )}
           {reflectionItem && !reflected && (
@@ -207,9 +207,16 @@ export default function BuilderScreen({ id }) {
           )}
           <div className="options" role="radiogroup" aria-label={slotSheet.label}>
             {slotSheet.options.map((o) => (
-              <button key={o.id} role="radio" aria-checked={cfg[slotSheet.id] === o.id} className={`option ${cfg[slotSheet.id] === o.id ? 'sel' : ''}`} onClick={() => { play('click'); change({ [slotSheet.id]: o.id }) }}>
+              <button
+                key={o.id}
+                role="radio"
+                aria-checked={cfg[slotSheet.id] === o.id}
+                aria-label={`${o.label}. ${o.desc}`}
+                className={`option stack ${cfg[slotSheet.id] === o.id ? 'sel' : ''}`}
+                onClick={() => { play('click'); change({ [slotSheet.id]: o.id }) }}
+              >
                 <b>{o.label}</b>
-                <span className="small muted">{o.desc}</span>
+                <span className="small muted">{rich(o.desc)}</span>
               </button>
             ))}
           </div>

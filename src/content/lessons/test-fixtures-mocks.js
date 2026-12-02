@@ -39,8 +39,8 @@ export default lesson({
         'import pytest\n\n@pytest.fixture\ndef items():\n    return []\n\ndef test_add(items):\n    items.append(1)\n    assert len(items) == 1\n\ndef test_empty(items):\n    assert len(items) == 0',
         ['Both pass', 'The fixture builds a new empty list for each test. The append in the first test does not affect the second.'],
         [
-          ['`test_empty` fails, because the list already has an item', 'That would happen with one shared list. A fixture creates a fresh one for every test.'],
-          ['`test_add` fails, because the list is empty', 'It appends 1 first, so the length is 1.'],
+          ['test_empty fails, because the list already has an item', 'That would happen with one shared list. A fixture creates a fresh one for every test.'],
+          ['test_add fails, because the list is empty', 'It appends 1 first, so the length is 1.'],
           ['Neither runs, because fixtures must be called', 'pytest calls fixtures for you.'],
         ],
         { hint: 'Think about whether the two tests share one list or each get their own.' },

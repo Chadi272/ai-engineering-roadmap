@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { rich } from './ui.jsx'
 
 // Why a chunk boundary can split an idea, and how overlap fixes it. Interactive.
 export function BoundaryDiagram() {
@@ -113,8 +114,8 @@ export function Flow({ steps }) {
       {steps.map((s, i) => (
         <li key={i}>
           <span className="flow-box">
-            <b>{s.title}</b>
-            {s.sub && <span className="small muted">{s.sub}</span>}
+            <b>{rich(s.title)}</b>
+            {s.sub && <span className="small muted">{rich(s.sub)}</span>}
           </span>
         </li>
       ))}
@@ -122,20 +123,36 @@ export function Flow({ steps }) {
   )
 }
 
-// A small table for comparisons.
+// A small table for comparisons. On a phone, three or more columns are given a
+// readable minimum width and the table scrolls sideways instead of squeezing
+// every cell into two words per line. The hint only appears when it scrolls.
 export function DataTable({ head, rows }) {
+  const wrap = useRef(null)
+  const [scrolls, setScrolls] = useState(false)
+  useEffect(() => {
+    const el = wrap.current
+    if (!el) return
+    const measure = () => setScrolls(el.scrollWidth > el.clientWidth + 2)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [head, rows])
   return (
-    <div className="table-wrap">
-      <table className="data-table">
-        <thead>
-          <tr>{head.map((h) => <th key={h}>{h}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="table-block">
+      <div className={`table-wrap cols-${head.length}`} ref={wrap} tabIndex={scrolls ? 0 : undefined} role={scrolls ? 'region' : undefined} aria-label={scrolls ? 'Table, scrolls sideways' : undefined}>
+        <table className="data-table">
+          <thead>
+            <tr>{head.map((h) => <th key={h}>{rich(h)}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>{r.map((c, j) => <td key={j}>{rich(c)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {scrolls && <p className="table-hint small muted">Scroll the table sideways to see the rest.</p>}
     </div>
   )
 }
