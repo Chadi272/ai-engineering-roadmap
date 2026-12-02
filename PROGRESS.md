@@ -86,6 +86,16 @@ worker (an empty one fails too), so offline and install must be checked on a rea
 Evidence it will work: sw.js precaches all 11 built files, and the app makes zero network requests at
 runtime (checked) - no fonts, no CDN, no analytics.
 
+## PUBLISHED (2026-12-02)
+Live at https://chadi272.github.io/ai-engineering-roadmap/ from the public repo
+`Chadi272/ai-engineering-roadmap`. A push to `main` redeploys through
+`.github/workflows/deploy.yml` (npm ci -> check-render -> build -> upload -> deploy-pages).
+Pages is switched on in the repository settings, source "GitHub Actions"; do NOT add
+`enablement: true` back to `configure-pages`, a fresh repo rejects that API call and the run fails.
+`base: './'` is what makes the sub-path work - keep asset paths relative.
+Confirmed on the live site: service worker registers and activates, scope
+`/ai-engineering-roadmap/`, 2.44 MB precached (the whole course), so it works offline.
+
 ## COMPLETE
 - Library: 135 glossary terms + 8 cheat sheets (src/content/library.js). No longer a sample.
 - Test-out check: BUILT. src/content/testout.js samples 2 questions per topic from that module's own
