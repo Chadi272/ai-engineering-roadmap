@@ -11,6 +11,7 @@
     "icons": "node scripts/make-icons.mjs",
     "check-content": "node scripts/check-content.mjs",
     "check-render": "node scripts/check-render.mjs",
+    "check-pieces": "node scripts/render-all.mjs",
     "check-links": "node scripts/check-links.mjs",
     "outline": "node scripts/make-outline.mjs"
   },

@@ -34,6 +34,10 @@ jobs:
       # scientific Python packages are installed.
       - run: npm run check-render
 
+      # Renders every lesson piece and every boss question through the real
+      # components, so a crash cannot hide behind a question nobody answered.
+      - run: npm run check-pieces
+
       - run: npm run build
 
       # Pages is switched on in the repository settings (Source: GitHub

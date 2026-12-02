@@ -63,6 +63,7 @@ Build and preview instead, or rename the folder without the `#`.
 ```
 npm run check-content   # structure, answer keys, Builder difficulty; runs the `verify` code
 npm run check-render    # what only shows up on screen: raw markers, duplicate keys, dead diagrams
+npm run check-pieces    # renders all 1,495 pieces through the real components
 npm run check-links     # every external link still responds
 npm run outline         # refresh COURSE-OUTLINE.md
 ```
