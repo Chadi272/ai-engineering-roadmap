@@ -8,7 +8,7 @@ export default function LibraryScreen() {
   const terms = GLOSSARY.filter((g) => (g.term + ' ' + g.def).toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => a.term.localeCompare(b.term))
   return (
     <div className="screen narrow">
-      <PageHeader title="Library" sub="Terms and one-page summaries. This is a sample: more arrive with the full content." />
+      <PageHeader title="Library" sub={`${GLOSSARY.length} terms from across the course, and ${CHEATSHEETS.length} one-page summaries.`} />
       <Segmented
         label="Library section"
         value={tab}

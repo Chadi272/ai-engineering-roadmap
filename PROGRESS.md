@@ -46,3 +46,13 @@ Standards: original wording; learning folder first, then the user's web links, t
 - Build: PASSES. Raised workbox maximumFileSizeToCacheInBytes to 12 MiB (main chunk is 2.5 MB now the whole course is bundled). PWA precaches 13 entries, 2.47 MiB, so it works fully offline.
 - npm run outline: regenerated COURSE-OUTLINE.md.
 - STILL TO DO: browser test pass (phone 375x812 and laptop 1280x800, dark/light, a lesson of each exercise type, one Builder, one Detective, Review/Progress/Library/Settings, export/import), then reset browser localStorage. Then report to Chadi. Hosting for phone install is still undecided - ASK before publishing anything.
+
+## COMPLETE
+- Library: 135 glossary terms + 8 cheat sheets (src/content/library.js). No longer a sample.
+- Test-out check: BUILT. src/content/testout.js samples 2 questions per topic from that module's own
+  lessons (so every question is already verified); src/screens/TestOutScreen.jsx runs it; route #/testout/:id.
+  Both questions right first time passes a topic, which marks its lessons known (0 points). Bosses never skipped.
+- Browser pass done at 375x812 and desktop: map, module, lesson (choice + snippet + fixbug), Builder run/fail,
+  Detective evidence, Progress, Library, test-out end to end including marking lessons known. localStorage cleared.
+- check-content: ALL CHECKS PASSED. Build: PASSES.
+- REMAINING DECISION FOR CHADI: hosting for phone install (needs HTTPS). Nothing published.

@@ -12,6 +12,7 @@ import ProgressScreen from './screens/ProgressScreen.jsx'
 import LibraryScreen from './screens/LibraryScreen.jsx'
 import SettingsScreen from './screens/SettingsScreen.jsx'
 import MoreScreen from './screens/MoreScreen.jsx'
+import TestOutScreen from './screens/TestOutScreen.jsx'
 
 function Splash({ onDone }) {
   const [leaving, setLeaving] = useState(false)
@@ -63,6 +64,7 @@ function Screen({ path }) {
   switch (head) {
     case undefined: return <MapScreen />
     case 'module': return <ModuleScreen id={arg} />
+    case 'testout': return <TestOutScreen id={arg} />
     case 'lesson': return <LessonScreen id={arg} />
     case 'builder': return <BuilderScreen id={arg} />
     case 'case': return <DetectiveScreen id={arg} />
@@ -79,7 +81,7 @@ export default function App() {
   const path = useRoute()
   const { state, dispatch, toasts } = useStore()
   const [splash, setSplash] = useState(true)
-  const focus = /^\/(lesson|builder|case)\//.test(path)
+  const focus = /^\/(lesson|builder|case|testout)\//.test(path)
   const soundOn = state.settings.sound
 
   return (

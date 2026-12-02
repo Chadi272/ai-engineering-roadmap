@@ -1,5 +1,6 @@
 import { BOSSES, getModule, moduleLessonCount } from '../content/modules.js'
 import { BUILDERS, CASES, LESSONS } from '../content/index.js'
+import { buildTestOut, PER_TOPIC } from '../content/testout.js'
 import { useStore } from '../state.jsx'
 import { back, go } from '../router.js'
 import { Icon, PageHeader } from '../components/ui.jsx'
@@ -30,6 +31,7 @@ export default function ModuleScreen({ id }) {
   const boss = BOSSES[m.id]
   const planned = moduleLessonCount(m)
   const written = m.topics.reduce((n, t) => n + t.lessons.filter((l) => LESSONS[l.id]).length, 0)
+  const testOut = buildTestOut(m.id)
 
   const bossRow = (kind, b, n) => {
     const data = kind === 'builder' ? BUILDERS[b.id] : CASES[b.id]
@@ -57,7 +59,13 @@ export default function ModuleScreen({ id }) {
       <section className="card">
         <h2>Test-out check</h2>
         <p className="muted">A short check at the start of a module. Pass it and you can skip the lessons you already know. Boss levels still count.</p>
-        <p className="small muted">Written together with the lessons. Not available yet.</p>
+        <p className="small muted">
+          {testOut.questionCount} questions, {PER_TOPIC} per topic, drawn from this module's own lessons. Both must be right
+          first time for a topic to pass.
+        </p>
+        <div className="row">
+          <button className="btn primary grow" onClick={() => go(`/testout/${m.id}`)}>Take the check</button>
+        </div>
       </section>
 
       <h2 className="section-title">Topics</h2>
