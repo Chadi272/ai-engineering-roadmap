@@ -10,7 +10,11 @@ import { spawnSync } from 'node:child_process'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const contentDir = join(here, '..', 'src', 'content')
-const LEARNING_ROOT = process.env.LEARNING_ROOT || 'C:/Users/chadi/OneDrive/Desktop/Main - All/#Learning AI Engineering'
+// Where the learning folder lives, so `local:` links can be checked. Set
+// LEARNING_ROOT to point somewhere else; if neither path exists the check is
+// skipped rather than failing.
+const HOME = process.env.USERPROFILE || process.env.HOME || ''
+const LEARNING_ROOT = process.env.LEARNING_ROOT || join(HOME, 'OneDrive', 'Desktop', 'Main - All', '#Learning AI Engineering')
 const errors = []
 const warns = []
 const err = (where, msg) => errors.push(`${where}: ${msg}`)
